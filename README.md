@@ -1,17 +1,81 @@
-# gp_partner_store
+# GreenPoint Customer - Partner Store
 
-A new Flutter project.
+แอปพลิเคชันมือถือระบบสะสมแต้มรักษ์โลก (Green Loyalty & Rewards Application) สำหรับฝั่งลูกค้า (Customer App) ที่ช่วยส่งเสริมและให้รางวัลแก่การใช้ชีวิตที่เป็นมิตรต่อสิ่งแวดล้อม เช่น การนำแก้วส่วนตัวมาใช้ การปฏิเสธถุงพลาสติก หรือการนำกล่องข้าวส่วนตัวมาใช้บริการที่ร้านค้าพันธมิตร
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 📱 ฟีเจอร์หลัก (Key Features)
 
-A few resources to get you started if this is your first Flutter project:
+- **ค้นหาและคัดกรองร้านค้า (Search & Filter)**:
+  - ระบบค้นหาร้านค้าแบบเรียลไทม์ตามชื่อร้าน หมวดหมู่ หรือแท็ก
+  - ฟิลเตอร์หมวดหมู่แบบปุ่มสไลด์แนวนอน (ทั้งหมด, คาเฟ่, ร้านอาหาร, ช้อปปิ้ง)
+- **ร้านค้าแนะนำส่วนตัว (Top Recommended Card)**:
+  - การ์ดไฮไลท์สำหรับร้านค้าที่ผู้ใช้เข้าใช้บ่อยที่สุด แสดงแถบสะสมแต้ม GP (GreenPoint) ของร้านนั้นๆ และรูปภาพประกอบพร้อมปุ่มบันทึกร้านโปรด
+- **แท็บบริการสลับข้อมูล (Dual sub-tabs)**:
+  - **รายชื่อร้าน**: รายชื่อร้านค้าพันธมิตรที่เข้าร่วมโครงการทั้งหมด แสดงเรตติ้ง ระยะทาง และแท็กอนุรักษ์สิ่งแวดล้อม (เช่น รักษ์โลก, Eco-Friendly, แก้วพกพา)
+  - **แผนที่จำลอง (Mock Map)**: แสดงตำแหน่งพินของร้านค้าต่างๆ บนแผนที่ซึ่งวาดโครงสร้างถนนด้วย Custom Painter พร้อมแถบสไลด์ดูการ์ดข้อมูลร้านค้าย่อยด้านล่าง
+- **ข้อมูลร้านค้าเชิงลึก (Store Details Modal)**:
+  - เมื่อคลิกดูรายละเอียดของร้านค้า ระบบจะดึง Bottom Sheet ขึ้นมาพร้อมรายละเอียดเชิงลึก เช่น สถานะคะแนนแต้มสะสม นโยบายรักษ์โลกของทางร้าน พิกัด และเวลาเปิด-ปิด
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📂 โครงสร้างโฟลเดอร์โครงการ (Project Architecture)
+
+โค้ดได้รับการ Refactor แยกย่อยตามมาตรฐานสถาปัตยกรรมที่สะอาดและเป็นระเบียบเรียบร้อย:
+
+```text
+lib/
+├── main.dart                          # จุดเริ่มต้นแอปพลิเคชันและการเซ็ตอัพธีมสีและฟอนต์ Prompt
+├── models/
+│   └── store.dart                     # คลาสจำลองโครงสร้างข้อมูลร้านค้า (Store Model)
+├── screens/
+│   ├── main_navigation_screen.dart    # เชลล์สำหรับ Bottom Navigation Bar และควบคุมหน้าเปลี่ยนผ่าน
+│   └── partner_store_screen.dart      # โค้ดส่วนควบคุมหลักของฟีเจอร์ร้านค้าพันธมิตร (Partner Store)
+└── widgets/
+    └── map_road_painter.dart          # คลาส Custom Painter สำหรับวาดกราฟิกถนนบนหน้าจอแผนที่จำลอง
+```
+
+---
+
+## 🛠️ วิธีการติดตั้งและรันโปรเจกต์ (Installation & Running)
+
+### 1. โคลนและลงแพ็กเกจที่จำเป็น
+เปิด Terminal ในโฟลเดอร์รากของโปรเจกต์ (Root) แล้วรันคำสั่ง:
+
+```bash
+flutter pub get
+```
+
+### 2. ตรวจสอบสภาพโปรเจกต์
+รันคำสั่งวิเคราะห์ข้อผิดพลาดและจัดฟอร์แมตโค้ด:
+
+```bash
+flutter analyze
+dart format lib/
+```
+
+### 3. รันโปรเจกต์
+สามารถระบุอุปกรณ์ที่ต้องการรันแอปพลิเคชันได้โดยตรง:
+
+- **รันบน Web Browser (Chrome/Edge)**:
+  ```bash
+  flutter run -d chrome
+  ```
+- **รันบนระบบ Windows (Desktop)**:
+  ```bash
+  flutter run -d windows
+  ```
+- **รันบน Android Emulator/Device**:
+  ```bash
+  flutter run -d emulator-5554
+  ```
+
+---
+
+## 🧪 การทดสอบ (Testing)
+
+โปรเจกต์นี้มาพร้อมชุดทดสอบ Smoke Test เพื่อตรวจสอบองค์ประกอบพื้นฐานของ UI:
+
+```bash
+flutter test
+```
